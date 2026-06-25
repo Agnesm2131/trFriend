@@ -1,0 +1,11 @@
+{
+  "id": "trfriend",
+  "name": "trFriend",
+  "version": "1.0-SNAPSHOT",
+  "description": "Velocity friend and party plugin integrated with nwBedwars",
+  "authors": [
+    "agnes9s_"
+  ],
+  "main": "com.agnes9s.trfriend.trFriend",
+  "dependencies": []
+}

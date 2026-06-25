@@ -1,0 +1,52 @@
+# =========================================================
+# trFriend - Velocity Arkadaşlık ve Parti Yapılandırması
+# =========================================================
+
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "trfriend"
+  username: "root"
+  password: ""
+  pool-size: 10
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  timeout: 2000
+
+api:
+  enabled: true
+  port: 8080
+  jwt-secret: "super-secret-key-change-me-in-production-123456"
+
+party:
+  max-members: 4
+  warp-allowed-servers: ["lobi", "lobby-1", "lobby-2"]
+
+# =========================================================
+# Dinamik Komut Yönlendirmeleri (Navigation Commands)
+# =========================================================
+# komut ismi:
+#   target: "hedef_sunucu_adi"
+#   only-from-arenas: true/false (Sadece arena sunucularındayken mi çalışsın?)
+#   fallback-target: "hedef_sunucu_adi" (Eğer only-from-arenas true ise ve arena sunucusunda değilse yönlendirilecek sunucu)
+navigation-commands:
+  lobi:
+    target: "lobi" # Ana lobi sunucusu adı
+    only-from-arenas: true
+    arena-target: "bedwarslobby" # Eğer arena sunucularındaysa bedwars lobisine gönder
+    fallback-target: "lobi" # Diğer sunuculardayken ana lobiye gönder
+  lobby:
+    target: "lobi"
+    only-from-arenas: true
+    arena-target: "bedwarslobby"
+    fallback-target: "lobi"
+  hub:
+    target: "lobi" # /hub her zaman ana lobiye gönderir
+    only-from-arenas: false
+  mainlobby:
+    target: "lobi"
+    only-from-arenas: false
+
